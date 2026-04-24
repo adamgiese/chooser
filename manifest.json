@@ -1,0 +1,10 @@
+{
+  "name": "Chooser",
+  "short_name": "Chooser",
+  "description": "Random finger chooser for touch screens",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0d0d",
+  "theme_color": "#0d0d0d"
+}

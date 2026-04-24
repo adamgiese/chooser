@@ -1,0 +1,137 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --circle-size: 120px;
+  --bg: #0d0d0d;
+  --hint-color: rgba(255, 255, 255, 0.4);
+}
+
+body {
+  background: var(--bg);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Stage ────────────────────────────────────────────────────────────────── */
+
+#stage {
+  position: fixed;
+  inset: 0;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+}
+
+/* ── Touch circles ────────────────────────────────────────────────────────── */
+
+@keyframes circle-pop-in {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes winner-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 0 0 var(--circle-color);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 0 60px 30px var(--circle-color);
+  }
+}
+
+.touch-circle {
+  position: absolute;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.touch-circle.entering {
+  animation: circle-pop-in 0.15s ease-out forwards;
+}
+
+.touch-circle.winner {
+  animation: winner-pulse 0.7s ease-in-out infinite;
+  z-index: 10;
+}
+
+.touch-circle.loser {
+  transition: transform 0.4s ease-in, opacity 0.4s ease-in;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+/* ── Hints ────────────────────────────────────────────────────────────────── */
+
+.hint {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  color: var(--hint-color);
+  text-align: center;
+  padding: 0 2rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Stabilizing indicator ────────────────────────────────────────────────── */
+
+@keyframes stabilizing-pulse {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.5; }
+}
+
+#stabilizing-indicator {
+  position: fixed;
+  inset: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  pointer-events: none;
+  animation: stabilizing-pulse 1s ease-in-out infinite;
+}
+
+/* ── Countdown ────────────────────────────────────────────────────────────── */
+
+@keyframes countdown-tick {
+  0%   { transform: scale(1.8); opacity: 0; }
+  15%  { transform: scale(1);   opacity: 1; }
+  80%  { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(0.7); opacity: 0; }
+}
+
+#countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#countdown-number {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(6rem, 22vw, 14rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+}
+
+#countdown-number.ticking {
+  animation: countdown-tick 1s ease-in-out forwards;
+}

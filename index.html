@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Chooser</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="stage"></div>
+
+  <div id="overlay">
+    <p id="hint-idle" class="hint">Place fingers to begin</p>
+    <p id="hint-one" class="hint" style="display:none">Add at least one more finger</p>
+    <div id="stabilizing-indicator" style="display:none"></div>
+    <div id="countdown" style="display:none">
+      <span id="countdown-number">3</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
